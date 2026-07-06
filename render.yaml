@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: loggia-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: loggia-db
+          property: connectionString
+
+databases:
+  - name: loggia-db
+    plan: free
